@@ -152,7 +152,7 @@ app.post("/admin/manage-user", adminAccountUpdateLimiter, verifyAuth, securityCh
 
 		const eventInfoList = [
 			["admin", { type: "user", id: req.user.userId, username: req.user.username }],
-			["action", { type: "text", text: action }]
+			["action", { type: "text", text: action }],
 			["target", { type: "user", id: target.id, username: target.username }]
 		];
 		if (action === "promote") {
