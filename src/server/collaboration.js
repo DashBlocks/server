@@ -75,7 +75,7 @@ export const resolveProjectAccess = (index, projectId, userId) => {
 			owner,
 			project,
 			collaborators,
-			role: "viewer",
+			role: "editor",
 			grantId: "dashteam-observer",
 			observer: true
 		};
@@ -1175,7 +1175,6 @@ export const attachCollaborationWebSocket = (server) => {
 							ws.role = current.role;
 							ws.grantId = current.grantId;
 							ws.observer = current.observer === true;
-							if (ws.observer) ws.features.delete("chat");
 							ws.room = room;
 							room.clients.add(ws);
 							room.touched = Date.now();
@@ -1183,7 +1182,7 @@ export const attachCollaborationWebSocket = (server) => {
 							send(ws, {
 								type: "ready", epoch: room.epoch, userId, role: ws.role, grantId: ws.grantId,
 								connectionId: ws.connectionId,
-								features: ws.observer ? ["presence"] : ["presence", "chat"],
+								features: ["presence", "chat"],
 								data: Buffer.from(Y.encodeStateAsUpdate(room.doc)).toString("base64")
 							});
 							presence(room, ws.observer ? ws : null);
@@ -1214,7 +1213,7 @@ export const attachCollaborationWebSocket = (server) => {
 						return;
 					}
 					if (message.type === "chat") {
-						if (ws.observer) return ws.close(4403, "Read-only access");
+						if (ws.observer) return;
 						const pin = message.pin === undefined ? null : message.pin;
 						if (typeof message.text !== "string" || !message.text.trim().length || message.text.length > 500 ||
 							(pin !== null && (typeof pin !== "object" || Array.isArray(pin) ||
