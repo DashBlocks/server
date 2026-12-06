@@ -1,0 +1,337 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   version="1.1"
+   width="110"
+   height="110"
+   viewBox="0 0 110 110"
+   id="svg16"
+   sodipodi:docname="christmas.svg"
+   inkscape:version="1.4.4 (dcaf3e7, 2026-05-05)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs16">
+    <radialGradient
+       cx="263.10178"
+       cy="195.9435"
+       r="4.93291"
+       gradientUnits="userSpaceOnUse"
+       id="color-1">
+      <stop
+         offset="0"
+         stop-color="#ff8400"
+         id="stop1" />
+      <stop
+         offset="1"
+         stop-color="#ffaa00"
+         id="stop2" />
+    </radialGradient>
+    <radialGradient
+       cx="264.12442"
+       cy="198.0817"
+       r="4.93291"
+       gradientUnits="userSpaceOnUse"
+       id="color-2">
+      <stop
+         offset="0"
+         stop-color="#b04200"
+         id="stop3" />
+      <stop
+         offset="1"
+         stop-color="#ae5a00"
+         id="stop4" />
+    </radialGradient>
+  </defs>
+  <sodipodi:namedview
+     id="namedview16"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:zoom="3.449469"
+     inkscape:cx="36.962211"
+     inkscape:cy="93.9275"
+     inkscape:window-width="1280"
+     inkscape:window-height="961"
+     inkscape:window-x="-8"
+     inkscape:window-y="-8"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="svg16" />
+  <path
+     d="M 20.33248,98.5 C 15.454437,98.5 11.5,94.545558 11.5,89.667515 V 20.33249 C 11.5,15.454447 15.454437,11.5 20.33248,11.5 H 89.667515 C 94.545558,11.5 98.5,15.454447 98.5,20.33249 V 89.667525 C 98.5,94.545568 94.545568,98.5 89.667515,98.5 Z"
+     fill="none"
+     fill-rule="nonzero"
+     stroke="#575e75"
+     stroke-width="3"
+     stroke-linecap="butt"
+     stroke-linejoin="miter"
+     id="path16"
+     style="stroke:#ffbdbd;stroke-width:7;stroke-dasharray:none;stroke-opacity:1" />
+  <path
+     d="M 20.33248,98.5 C 15.454437,98.5 11.5,94.545558 11.5,89.667515 V 20.33249 C 11.5,15.454447 15.454437,11.5 20.33248,11.5 H 89.667515 C 94.545558,11.5 98.5,15.454447 98.5,20.33249 V 89.667525 C 98.5,94.545568 94.545568,98.5 89.667515,98.5 Z"
+     fill="none"
+     fill-rule="nonzero"
+     stroke="#575e75"
+     stroke-width="3"
+     stroke-linecap="butt"
+     stroke-linejoin="miter"
+     id="path2"
+     style="stroke:#ca1e1e;stroke-opacity:1" />
+  <g
+     id="g10"
+     transform="matrix(1.562074,0,0,1.5642854,-316.21583,-220.66664)"
+     style="stroke-width:0.639721">
+    <path
+       d="m 233.55079,193.95101 c 0,0 -0.18397,-4.28749 1.30151,-4.37001 1.48548,-0.0825 0.0989,4.29221 0.0989,4.29221"
+       fill="none"
+       stroke="#808080"
+       stroke-width="0.916529"
+       stroke-linecap="round"
+       stroke-linejoin="miter"
+       id="path8"
+       style="stroke-width:1.27944;stroke-dasharray:none">
+      <title
+         id="title8">Ornament2_head</title>
+    </path>
+    <path
+       d="m 234.23617,205.75766 -4.10146,2.4697 c -0.1176,0.0735 -0.24256,0.10658 -0.37486,0.0992 -0.13231,-0.007 -0.24991,-0.0478 -0.35281,-0.12128 -0.1029,-0.0735 -0.18009,-0.16906 -0.23154,-0.28666 -0.0514,-0.1176 -0.0625,-0.24991 -0.0331,-0.39691 l 1.0805,-4.67479 -3.61635,-3.15328 c -0.1176,-0.1029 -0.18743,-0.21683 -0.20948,-0.34178 -0.0221,-0.12495 -0.0184,-0.24624 0.011,-0.36384 0.0294,-0.1176 0.0956,-0.21683 0.19845,-0.29769 0.1029,-0.0809 0.22786,-0.12863 0.37486,-0.14333 l 4.78504,-0.41897 1.85227,-4.41018 c 0.0588,-0.13231 0.14701,-0.23153 0.26461,-0.29769 0.1176,-0.0662 0.23521,-0.0992 0.35281,-0.0992 0.1176,0 0.23521,0.0331 0.35282,0.0992 0.1176,0.0662 0.2058,0.16538 0.26461,0.29769 l 1.85227,4.41018 4.78504,0.41897 c 0.14701,0.0147 0.27196,0.0625 0.37486,0.14333 0.1029,0.0809 0.16905,0.18008 0.19845,0.29769 0.0294,0.1176 0.0331,0.23889 0.011,0.36384 -0.0221,0.12495 -0.0919,0.23888 -0.20948,0.34178 l -3.61634,3.15328 1.08049,4.67479 c 0.0294,0.14701 0.0184,0.27931 -0.0331,0.39691 -0.0515,0.1176 -0.12863,0.21316 -0.23154,0.28666 -0.1029,0.0735 -0.22051,0.11393 -0.35281,0.12128 -0.13231,0.007 -0.25726,-0.0257 -0.37486,-0.0992 z"
+       fill="#ffbf00"
+       stroke="#cc9900"
+       stroke-width="0.956619"
+       stroke-linecap="butt"
+       stroke-linejoin="round"
+       id="path9"
+       style="stroke-width:1.27944;stroke-dasharray:none">
+      <title
+         id="title9">Ornament2</title>
+    </path>
+    <title
+       id="title10">Ornament2</title>
+  </g>
+  <g
+     id="g1"
+     transform="matrix(1.129958,0,0,1.130742,-2.7724802,3.6535275)"
+     style="stroke-width:0.884683">
+    <path
+       d="m 9.1228879,37.700441 c 0,0 21.4703741,24.860831 35.9026551,31.998623 14.432281,7.137792 39.884848,11.417293 45.29004,12.385972 2.300994,0.412368 2.920166,-7.581538 2.920166,-7.581538"
+       fill="none"
+       stroke="#808080"
+       stroke-width="0.891296"
+       stroke-linecap="round"
+       stroke-linejoin="miter"
+       id="path7"
+       style="stroke-width:1.32702;stroke-dasharray:none"
+       sodipodi:nodetypes="czsc" />
+    <path
+       d="m 16.940037,49.683687 c 0,-1.872626 1.51764,-3.390678 3.389739,-3.390678 1.872098,0 3.389724,1.518052 3.389724,3.390678 0,1.872626 -1.517626,3.390678 -3.389724,3.390678 -1.872099,0 -3.389739,-1.518052 -3.389739,-3.390678 z"
+       fill="#006aff"
+       stroke="#47a3ff"
+       stroke-width="0.891296"
+       stroke-linecap="butt"
+       stroke-linejoin="miter"
+       id="path10"
+       style="stroke-width:1.32702;stroke-dasharray:none" />
+    <path
+       d="m 23.796421,56.406381 c 0,-1.872626 1.517625,-3.390693 3.389724,-3.390693 1.872099,0 3.389739,1.518067 3.389739,3.390693 0,1.872625 -1.51764,3.390678 -3.389739,3.390678 -1.872099,0 -3.389724,-1.518053 -3.389724,-3.390678 z"
+       fill="#ff0000"
+       stroke="#ff4747"
+       stroke-width="0.891296"
+       stroke-linecap="butt"
+       stroke-linejoin="miter"
+       id="path11"
+       style="stroke-width:1.32702;stroke-dasharray:none" />
+    <path
+       d="m 39.601711,67.876041 c 0,-1.872625 1.51764,-3.390678 3.389738,-3.390678 1.872099,0 3.389725,1.518053 3.389725,3.390678 0,1.872626 -1.517626,3.390679 -3.389725,3.390679 -1.872098,0 -3.389738,-1.518053 -3.389738,-3.390679 z"
+       fill="#ff0000"
+       stroke="#ff4747"
+       stroke-width="0.891296"
+       stroke-linecap="butt"
+       stroke-linejoin="miter"
+       id="path12"
+       style="stroke-width:1.32702;stroke-dasharray:none" />
+    <path
+       d="m 47.436557,71.644271 c 0,-1.872626 1.51764,-3.390679 3.389739,-3.390679 1.872099,0 3.389724,1.518053 3.389724,3.390679 0,1.872625 -1.517625,3.390678 -3.389724,3.390678 -1.872099,0 -3.389739,-1.518053 -3.389739,-3.390678 z"
+       fill="#00ff5c"
+       stroke="#8dff9e"
+       stroke-width="0.891296"
+       stroke-linecap="butt"
+       stroke-linejoin="miter"
+       id="path13"
+       style="stroke-width:1.32702;stroke-dasharray:none" />
+    <path
+       d="m 74.525064,79.345687 c 0,-1.872625 1.51764,-3.390678 3.389738,-3.390678 1.872099,0 3.389725,1.518053 3.389725,3.390678 0,1.872626 -1.51764,3.390679 -3.389725,3.390679 -1.872098,0 -3.389738,-1.518053 -3.389738,-3.390679 z"
+       fill="#00ff5c"
+       stroke="#8dff9e"
+       stroke-width="0.891296"
+       stroke-linecap="butt"
+       stroke-linejoin="miter"
+       id="path14"
+       style="stroke-width:1.32702;stroke-dasharray:none" />
+    <path
+       d="m 65.392985,77.399285 c 0,-1.872626 1.51764,-3.390693 3.389739,-3.390693 1.872099,0 3.389739,1.518067 3.389739,3.390693 0,1.872625 -1.51764,3.390678 -3.389739,3.390678 -1.872099,0 -3.389739,-1.518053 -3.389739,-3.390678 z"
+       fill="#ff0000"
+       stroke="#ff4747"
+       stroke-width="0.891296"
+       stroke-linecap="butt"
+       stroke-linejoin="miter"
+       id="path15"
+       style="stroke-width:1.32702;stroke-dasharray:none" />
+    <path
+       d="m 56.367159,74.202904 c 0,-1.872626 1.51764,-3.390693 3.389738,-3.390693 1.872099,0 3.389739,1.518067 3.389739,3.390693 0,1.872626 -1.51764,3.390678 -3.389739,3.390678 -1.872098,0 -3.389738,-1.518052 -3.389738,-3.390678 z"
+       fill="#006aff"
+       stroke="#47a3ff"
+       stroke-width="0.891296"
+       stroke-linecap="butt"
+       stroke-linejoin="miter"
+       id="path16-0"
+       style="stroke-width:1.32702;stroke-dasharray:none" />
+    <path
+       d="m 31.737534,62.85782 c 0,-1.872626 1.517625,-3.390693 3.389724,-3.390693 1.872099,0 3.389739,1.518067 3.389739,3.390693 0,1.872625 -1.51764,3.390678 -3.389739,3.390678 -1.872099,0 -3.389724,-1.518053 -3.389724,-3.390678 z"
+       fill="#ff00d4"
+       stroke="#ff47f6"
+       stroke-width="0.891296"
+       stroke-linecap="butt"
+       stroke-linejoin="miter"
+       id="path17"
+       style="stroke-width:1.32702;stroke-dasharray:none" />
+    <path
+       d="m 84.452403,81.40943 c 0,-1.872626 1.51764,-3.390693 3.38972,-3.390693 1.8721,0 3.38974,1.518067 3.38974,3.390693 0,1.872626 -1.51764,3.390674 -3.38974,3.390674 -1.8721,0 -3.38972,-1.518048 -3.38972,-3.390674 z"
+       fill="#ff00d4"
+       stroke="#ff47f6"
+       stroke-width="0.891296"
+       stroke-linecap="butt"
+       stroke-linejoin="miter"
+       id="path18"
+       style="stroke-width:1.32702;stroke-dasharray:none" />
+  </g>
+  <g
+     stroke-width="0.916529"
+     stroke-linejoin="miter"
+     id="g24"
+     transform="matrix(1.4682409,0,0,1.4732047,-300.38755,-207.01997)"
+     style="stroke-width:1.35988;stroke-dasharray:none">
+    <path
+       d="m 211.50624,180.32539 c 0,0 -0.10165,-4.56093 1.67337,-4.46232 1.77502,0.0986 0,4.55528 0,4.55528"
+       fill="none"
+       stroke="#808080"
+       stroke-linecap="round"
+       id="path22"
+       style="stroke-width:1.35988;stroke-dasharray:none">
+      <title
+         id="title22">Ornament1_head</title>
+    </path>
+    <path
+       d="m 212.57533,193.52641 c -3.61969,0 -6.55403,-2.93434 -6.55403,-6.55403 0,-3.61969 2.93434,-6.55403 6.55403,-6.55403 3.61969,0 6.55403,2.93434 6.55403,6.55403 0,3.61969 -2.93434,6.55403 -6.55403,6.55403 z"
+       fill="#ff3030"
+       stroke="#d80000"
+       stroke-linecap="butt"
+       id="path23"
+       style="stroke-width:1.35988;stroke-dasharray:none">
+      <title
+         id="title23">Ornament1</title>
+    </path>
+    <title
+       id="title24">Ornament1</title>
+  </g>
+  <g
+     stroke-width="1.09239"
+     stroke-linejoin="miter"
+     id="g27"
+     transform="matrix(1.3685826,0,0,1.3776988,-262.55264,-187.79187)">
+    <path
+       d="m 261.19073,188.66058 c 0,0 -1.32182,-3.35433 0,-3.42855 1.32182,-0.0742 1.24613,3.35858 1.24613,3.35858"
+       fill="none"
+       stroke="#808080"
+       stroke-linecap="round"
+       id="path25"
+       style="stroke-width:1.45652;stroke-dasharray:none">
+      <title
+         id="title25">Ornament3_head</title>
+    </path>
+    <path
+       d="m 256.76006,193.59349 c 0,-2.72438 2.18515,-4.93292 4.88066,-4.93292 2.69552,0 4.88066,2.20854 4.88066,4.93292 0,2.72438 -2.18515,4.93292 -4.88066,4.93292 -2.69552,0 -4.88066,-2.20854 -4.88066,-4.93292 z"
+       fill="url(#color-1)"
+       stroke="url(#color-2)"
+       stroke-linecap="butt"
+       id="path26"
+       style="fill:url(#color-1);stroke:url(#color-2);stroke-width:1.45652;stroke-dasharray:none">
+      <title
+         id="title26">Ornament3</title>
+    </path>
+    <title
+       id="title27">Ornament3</title>
+  </g>
+  <g
+     stroke-width="0.994493"
+     stroke-linejoin="miter"
+     id="g30"
+     transform="matrix(1.5058131,0,0,1.5108026,-298.31812,-215.26783)">
+    <path
+       d="m 260.16351,166.38163 c 0,0 -0.0786,-3.52582 1.2936,-3.44959 1.37218,0.0762 0,3.52146 0,3.52146"
+       fill="none"
+       stroke="#808080"
+       stroke-linecap="round"
+       id="path28"
+       style="stroke-width:1.32599;stroke-dasharray:none">
+      <title
+         id="title28">Ornament4_head</title>
+    </path>
+    <path
+       d="m 260.98997,176.67964 c -2.7982,0 -5.06659,-2.26839 -5.06659,-5.06659 0,-2.7982 2.26839,-5.06659 5.06659,-5.06659 2.7982,0 5.06659,2.26839 5.06659,5.06659 0,2.7982 -2.26839,5.06659 -5.06659,5.06659 z"
+       fill="#66afff"
+       stroke="#6666ff"
+       stroke-linecap="butt"
+       id="path29"
+       style="stroke-width:1.32599;stroke-dasharray:none">
+      <title
+         id="title29">Ornament4</title>
+    </path>
+    <title
+       id="title30">Ornament4</title>
+  </g>
+  <g
+     stroke-width="1.42318"
+     id="g21"
+     transform="matrix(1.4045099,0.05552087,-0.05557604,1.4039062,-277.40459,-217.50259)">
+    <path
+       d="m 223.90896,151.49615 c 5.8522,2.28036 11.54396,6.13279 11.56392,6.51926 0.0559,1.08234 -18.57972,10.03091 -20.16464,10.20444 -0.58669,0.0642 -0.0489,-3.32687 -0.14698,-8.64992 -0.0926,-5.02368 -7.19747,-7.97537 -6.89854,-8.23471 0,0 10.31001,-1.91838 15.64624,0.16092 z"
+       fill="#ff0000"
+       stroke="#cf0000"
+       stroke-linecap="round"
+       stroke-linejoin="round"
+       id="path19"
+       style="stroke-width:1.42318">
+      <title
+         id="title18">white</title>
+    </path>
+    <path
+       d="m 237.23503,156.75207 c 0.94519,1.86221 -3.59515,4.94963 -10.14112,8.27209 -6.54596,3.32245 -12.61875,5.6218 -13.56393,3.75959 -0.94519,-1.86221 5.27766,-3.92909 11.82363,-7.25155 6.54596,-3.32245 10.93623,-6.64235 11.88142,-4.78014 z"
+       fill="#ffffff"
+       stroke="#cfcfcf"
+       stroke-linecap="round"
+       stroke-linejoin="miter"
+       id="path20"
+       style="stroke-width:1.42318">
+      <title
+         id="title19">Hatmain</title>
+    </path>
+    <path
+       d="m 211.29776,149.75539 c 0.69608,1.86795 -0.27794,3.95546 -2.17554,4.66258 -1.89759,0.70713 -4.00018,-0.2339 -4.69626,-2.10184 -0.69608,-1.86795 0.27794,-3.95545 2.17554,-4.66258 1.89759,-0.70713 4.00018,0.2339 4.69626,2.10185 z"
+       fill="#ffffff"
+       stroke="#cfcfcf"
+       stroke-linecap="butt"
+       stroke-linejoin="round"
+       id="path21"
+       style="stroke-width:1.42318">
+      <title
+         id="title20">circle</title>
+    </path>
+    <title
+       id="title21">Hat</title>
+  </g>
+</svg>

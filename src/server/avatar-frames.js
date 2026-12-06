@@ -28,6 +28,13 @@ const AVATAR_FRAMES = [
 			id: 419,
 			username: "Raythemint4"
 		}
+	},
+	{
+		id: "christmas",
+		author: {
+			id: 323,
+			username: "CHIPY"
+		}
 	}
 ];
 
