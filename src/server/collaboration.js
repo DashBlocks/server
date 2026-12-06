@@ -377,9 +377,10 @@ const createCollaborationDocument = (project, projectId, sourceHash) => {
 	});
 	try {
 		validateBlockGraph(readCollaborationProject(doc, projectId));
-		if (Y.encodeStateAsUpdate(doc).length > 2 * 1024 * 1024) {
+		// temp change
+		/* if (Y.encodeStateAsUpdate(doc).length > 2 * 1024 * 1024) {
 			throw new CollaborationError(413, "Project is too large for the current collaboration limit");
-		}
+		} */
 		return doc;
 	} catch (error) {
 		doc.destroy();
