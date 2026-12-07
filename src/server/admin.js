@@ -5,6 +5,7 @@ import {
 	FORBIDDEN_USERNAMES
 } from "./vars.js";
 import {
+	roleEqualOrHigherThan,
 	isValidEmail,
 	isValidUsername,
 	adminAccountUpdateLimiter,
