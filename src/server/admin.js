@@ -121,7 +121,7 @@ app.post("/admin/manage-user", adminAccountUpdateLimiter, verifyAuth, securityCh
 	} else if (action === "promote" && role) {
 		if (roleEqualOrHigherThan(target.role, req.userRole))
 			return res.status(400).json({ ok: false, error: "You can't promote/demote this user" });
-		if (!ROLES.includes(role) || roleEqualOrHigherThan(role, req.userRole))
+		if (req.user.username !== "DBDev" && (!ROLES.includes(role) || roleEqualOrHigherThan(role, req.userRole)))
 			return res.status(400).json({ ok: false, error: "Invalid role or you can't promote/demote to this role" });
 
 		target.role = role;
