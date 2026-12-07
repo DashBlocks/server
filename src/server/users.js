@@ -397,7 +397,7 @@ app.post(
 		if (description.length > 1000) return res.status(400).json({ ok: false, error: "Max length is 1000" });
 
 		const index = req.usersIndex;
-		const isDashTeam = req.userRole === "dashteam";
+		const isDashTeam = roleEqualOrHigherThan(req.userRole, "dt-moderator");
 		const user = isDashTeam && req.query?.target ? index.users[req.query.target.toLowerCase()] : index.users[req.user.username.toLowerCase()];
 		if (!user)
 			return res.status(404).json({ ok: false, error: "User not found" });

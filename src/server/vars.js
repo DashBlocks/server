@@ -30,10 +30,11 @@ const DATA_PROJECTS_PATH = path.join(DATA_PATH, "projects");
 const DATA_STUDIOS_PATH = path.join(DATA_PATH, "studios");
 
 const ROLES = [
-	"dasher",
-	"dasher+",
-	"dash-supporter",
-	"dashteam"
+	"dasher", // New Dasher
+	"dasher+", // Dasher
+	"dash-supporter", // Dash Supporter
+	"dt-moderator", // Dash Team: Moderator
+	"dashteam" // Dash Team: Developer
 ];
 
 const FORBIDDEN_USERNAMES = [

@@ -1,6 +1,7 @@
 import { commentTarget } from "./util/comment-target.js";
 import app from "../app.js";
 import {
+	roleEqualOrHigherThan,
 	securityCheck,
 	verifyAuth,
 	getUserIndexData,
@@ -31,7 +32,7 @@ app.get("/comments/settings", securityCheck, (req, res) => {
 });
 
 app.patch("/comments/settings", verifyAuth, securityCheck, async (req, res) => {
-	if (req.userRole !== "dashteam")
+	if (!roleEqualOrHigherThan(req.userRole, "dt-moderator"))
 		return res.status(403).json({ ok: false, error: "Only Dash Team can do this!" });
 	if (typeof req.body?.enabled !== "boolean")
 		return res.status(400).json({ ok: false, error: "enabled must be a boolean" });
@@ -39,7 +40,7 @@ app.patch("/comments/settings", verifyAuth, securityCheck, async (req, res) => {
 	try {
 		const result = await storage.mutateIndex((index) => {
 			const user = index.users[req.user.username.toLowerCase()];
-			if (!user || String(user.id) !== String(req.user.userId) || user.banned || user.role !== "dashteam")
+			if (!user || String(user.id) !== String(req.user.userId) || user.banned || !roleEqualOrHigherThan(user.role, "dt-moderator"))
 				throw Object.assign(new Error("Only Dash Team can do this, what did you expect?"), { status: 403 });
 			index.commentsEnabled = req.body.enabled;
 			user.lastActive = new Date().toISOString();
@@ -188,7 +189,7 @@ app.delete(route + "/:commentId", verifyAuth, securityCheck, validateTargetId, a
 			const comments = target.item.comments || [];
 			const entry = comments.find(comment => comment.id === commentId);
 			if (!entry) throw Object.assign(fail(404, "COMMENT_NOT_FOUND"), { total: comments.length });
-			if (user.role !== "dashteam" && String(entry.authorId) !== String(user.id) &&
+			if (!roleEqualOrHigherThan(user.role, "dt-moderator") && String(entry.authorId) !== String(user.id) &&
 				!(scope === "projects" && String(target.owner.id) === String(user.id))) throw fail(403, "FORBIDDEN");
 			target.item.nextCommentId ||= (comments.at(-1)?.id || 0) + 1;
 			user.lastActive = new Date().toISOString();

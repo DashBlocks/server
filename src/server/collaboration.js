@@ -69,7 +69,7 @@ export const resolveProjectAccess = (index, projectId, userId) => {
 	}
 
 	const position = collaborators.findIndex((member) => member.userId === String(user.id));
-	if (position === -1 && user.role === "dashteam") {
+	if (position === -1 && roleEqualOrHigherThan(user.role, "dt-moderator")) {
 		return {
 			user,
 			owner,

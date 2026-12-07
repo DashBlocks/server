@@ -1,6 +1,7 @@
 import app from "../app.js";
 import * as vars from "./vars.js";
 import {
+	roleEqualOrHigherThan,
 	getUserIndexData,
 	securityCheck,
 	verifyAuth,
@@ -100,7 +101,7 @@ app.post("/payments/lava", async (req, res) => {
 		const index = await storage.getIndex();
 		const user = getUserIndexData(index, String(userId));
 
-		if (!user || user.role === "dashteam")
+		if (!user || roleEqualOrHigherThan(user.role, "dt-moderator"))
 			return res.status(200).json({ ok: false, error: "User not found / User's role is Dash Team" });
 
 		const daysToGive = vars.PLANS_DAYS[paidOfferId] || 30;

@@ -15,7 +15,7 @@ import {
 import * as storage from "./storage.js";
 
 app.post("/admin/manage-user", adminAccountUpdateLimiter, verifyAuth, securityCheck, async (req, res) => {
-	if (req.userRole !== "dashteam")
+	if (!roleEqualOrHigherThan(req.userRole, "dt-moderator"))
 		return res.status(403).json({
 			ok: false,
 			error: "Only Dash Team can do this, what did you expect?"
@@ -30,7 +30,7 @@ app.post("/admin/manage-user", adminAccountUpdateLimiter, verifyAuth, securityCh
 	if (!target)
 		return res.status(404).json({ ok: false, error: "User not found" });
 
-	if (target.role === "dashteam")
+	if (roleEqualOrHigherThan(target.role, "dt-moderator"))
 		return res.status(400).json({ ok: false, error: "User's role is Dash Team" });
 
 	if (["update-account", "change-username", "change-email", "change-password"].includes(action)) {
@@ -118,10 +118,11 @@ app.post("/admin/manage-user", adminAccountUpdateLimiter, verifyAuth, securityCh
 	} else if (action === "unban-ip") {
 		index.bannedIps = index.bannedIps.filter((ip) => ip !== target.ip);
 	} else if (action === "promote" && role) {
-		if (!ROLES.includes(role) || role === "dashteam")
-			return res.status(400).json({ ok: false, error: "Invalid role (allowed: dasher, dasher+, dash-supporter)" });
-		if (target.role === "dashteam")
-			return res.status(400).json({ ok: false, error: "You can't demote Dash Team" });
+		if (roleEqualOrHigherThan(target.role, req.userRole))
+			return res.status(400).json({ ok: false, error: "You can't promote/demote this user" });
+		if (!ROLES.includes(role) || roleEqualOrHigherThan(role, req.userRole))
+			return res.status(400).json({ ok: false, error: "Invalid role or you can't promote/demote to this role" });
+
 		target.role = role;
 		if (role === "dash-supporter")
 			target.subscription = {
@@ -172,7 +173,7 @@ app.post("/admin/manage-user", adminAccountUpdateLimiter, verifyAuth, securityCh
 });
 
 app.post("/admin/delete-account", verifyAuth, securityCheck, async (req, res) => {
-	if (req.userRole !== "dashteam")
+	if (!roleEqualOrHigherThan(req.userRole, "dt-moderator"))
 		return res.status(403).json({
 			ok: false,
 			error: "Only Dash Team can do this, what did you expect?"
@@ -189,7 +190,10 @@ app.post("/admin/delete-account", verifyAuth, securityCheck, async (req, res) =>
 	if (!userIndexData)
 		return res.status(404).json({ ok: false, error: "User not found" });
 
-	if (userIndexData.role === "dashteam")
+	if (
+		(req.userRole === "dt-moderator" && roleEqualOrHigherThan(userIndexData.role, "dt-moderator")) ||
+		(req.userRole === "dashteam" && userIndexData.role === "dashteam")
+	)
 		return res.status(400).json({ ok: false, error: "User's role is Dash Team" });
 
 	const userProjects = userIndexData.projects || [];

@@ -4,6 +4,7 @@ import path from "path";
 import app, { upload, imageUpload } from "../app.js";
 import * as vars from "./vars.js";
 import {
+	roleEqualOrHigherThan,
 	validateId,
 	getProjectStudiosCount,
 	validateProjectZip,
@@ -504,7 +505,7 @@ app.patch(
 		}
 
 		const index = req.usersIndex;
-		const isDashTeam = req.userRole === "dashteam";
+		const isDashTeam = roleEqualOrHigherThan(req.userRole, "dt-moderator");
 
 		const authorKey = isDashTeam && req.body?.targetUsername
 			? req.body.targetUsername.toLowerCase()
@@ -550,7 +551,7 @@ app.patch(
 		});
 		if (isDashTeam && userProfile.id !== authorProfile.id) {
 			sendEventMessage({
-				tags: ["#ADMIN", "PROJECT_METADATA_EDITED"],
+				tags: ["ADMIN", "PROJECT_METADATA_EDITED"],
 				infoList: [
 					["admin", { type: "user", id: userProfile.id, username: userProfile.username }],
 					["project", { type: "project", id: projectId, name: project.name }],
@@ -600,7 +601,7 @@ app.put(
 			return res.status(400).json({ ok: false, error: validation.error });
 
 		const index = req.usersIndex;
-		const isDashTeam = req.userRole === "dashteam";
+		const isDashTeam = roleEqualOrHigherThan(req.userRole, "dt-moderator");
 
 		const authorKey = isDashTeam && req.body?.targetUsername
 			? req.body.targetUsername.toLowerCase()
@@ -642,7 +643,7 @@ app.put(
 		res.json({ ok: true });
 		if (isDashTeam && userProfile.id !== authorProfile.id) {
 			sendEventMessage({
-				tags: ["#ADMIN", "PROJECT_EDITED"],
+				tags: ["ADMIN", "PROJECT_EDITED"],
 				infoList: [
 					["admin", { type: "user", id: userProfile.id, username: userProfile.username }],
 					["project", { type: "project", id: projectId, name: project.name }],
@@ -669,7 +670,7 @@ app.delete(
 	async (req, res) => {
 		const projectId = req.params.id;
 		const index = req.usersIndex;
-		const isDashTeam = req.userRole === "dashteam";
+		const isDashTeam = roleEqualOrHigherThan(req.userRole, "dt-moderator");
 
 		const authorKey = isDashTeam && req.body?.targetUsername
 			? req.body.targetUsername.toLowerCase()
@@ -745,7 +746,7 @@ app.delete(
 		});
 		if (isDashTeam && userProfile.id !== authorProfile.id) {
 			sendEventMessage({
-				tags: ["#ADMIN", "PROJECT_DELETED"],
+				tags: ["ADMIN", "PROJECT_DELETED"],
 				infoList: [
 					["admin", { type: "user", id: userProfile.id, username: userProfile.username }],
 					["project", { type: "project", id: projectId, name: project.name }],
@@ -779,7 +780,7 @@ app.post(
 
 		const index = req.usersIndex;
 		const userKey = req.user.username.toLowerCase();
-		const isDashTeam = req.userRole === "dashteam";
+		const isDashTeam = roleEqualOrHigherThan(req.userRole, "dt-moderator");
 		let user = index.users[userKey];
 
 		if (isDashTeam) {

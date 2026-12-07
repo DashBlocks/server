@@ -1,5 +1,6 @@
 import app from "../app.js";
 import {
+	roleEqualOrHigherThan,
 	validateId,
 	getProjectStudiosCount,
 	generateUserObject,
@@ -71,7 +72,7 @@ app.post(
 	securityCheck,
 	validateId,
 	async (req, res) => {
-		if (req.userRole !== "dashteam")
+		if (!roleEqualOrHigherThan(req.userRole, "dt-moderator"))
 			return res.status(403).json({
 				ok: false,
 				error: "Only Dash Team can do this, what did you expect?"
@@ -140,7 +141,7 @@ app.delete(
 	securityCheck,
 	validateId,
 	async (req, res) => {
-		if (req.userRole !== "dashteam")
+		if (!roleEqualOrHigherThan(req.userRole, "dt-moderator"))
 			return res.status(403).json({
 				ok: false,
 				error: "Only Dash Team can do this, what did you expect?"
@@ -195,7 +196,7 @@ app.get(["/featured/projects", "/featured-projects"], securityCheck, (req, res) 
 });
 
 app.post("/featured/studios/:id", verifyAuth, securityCheck, validateId, async (req, res) => {
-	if (req.userRole !== "dashteam")
+	if (!roleEqualOrHigherThan(req.userRole, "dt-moderator"))
 		return res.status(403).json({
 			ok: false,
 			error: "Only Dash Team can do this, what did you expect?"
@@ -222,7 +223,7 @@ app.post("/featured/studios/:id", verifyAuth, securityCheck, validateId, async (
 });
 
 app.delete("/featured/studios/:id", verifyAuth, securityCheck, validateId, async (req, res) => {
-	if (req.userRole !== "dashteam")
+	if (!roleEqualOrHigherThan(req.userRole, "dt-moderator"))
 		return res.status(403).json({
 			ok: false,
 			error: "Only Dash Team can do this, what did you expect?"
