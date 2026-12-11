@@ -31,8 +31,8 @@ app.post("/admin/manage-user", adminAccountUpdateLimiter, verifyAuth, securityCh
 	if (!target)
 		return res.status(404).json({ ok: false, error: "User not found" });
 
-	if (roleEqualOrHigherThan(target.role, "dt-moderator"))
-		return res.status(400).json({ ok: false, error: "User's role is Dash Team" });
+	/* if (roleEqualOrHigherThan(target.role, "dt-moderator"))
+		return res.status(400).json({ ok: false, error: "User's role is Dash Team" }); */
 
 	if (["update-account", "change-username", "change-email", "change-password"].includes(action)) {
 		const username = action === "change-username" ? req.body.newUsername : req.body.username;
@@ -119,10 +119,10 @@ app.post("/admin/manage-user", adminAccountUpdateLimiter, verifyAuth, securityCh
 	} else if (action === "unban-ip") {
 		index.bannedIps = index.bannedIps.filter((ip) => ip !== target.ip);
 	} else if (action === "promote" && role) {
-		if (roleEqualOrHigherThan(target.role, req.userRole))
+		/* if (roleEqualOrHigherThan(target.role, req.userRole))
 			return res.status(400).json({ ok: false, error: "You can't promote/demote this user" });
 		if (!ROLES.includes(role) || roleEqualOrHigherThan(role, req.userRole))
-			return res.status(400).json({ ok: false, error: "Invalid role or you can't promote/demote to this role" });
+			return res.status(400).json({ ok: false, error: "Invalid role or you can't promote/demote to this role" }); */
 
 		target.role = role;
 		if (role === "dash-supporter")
