@@ -370,12 +370,12 @@ const studioCreationTimeout = rateLimit({
 
 const studioProjectAdditionLimiter = rateLimit({
 	windowMs: 30 * 60 * 1000,
-	max: 10,
+	max: 100,
 	message: { ok: false, error: "Studio project addition limit reached, try again later" }
 });
 
 const studioProjectAdditionTimeout = rateLimit({
-	windowMs: 15 * 1000,
+	windowMs: 5 * 1000,
 	max: 1,
 	message: { ok: false, error: "Studio project addition timeout, retry in a short moment" }
 });
