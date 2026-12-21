@@ -700,8 +700,8 @@ app.delete(
 
 		try {
 			await storage.deleteProjectFile(projectId);
-			if ((project?.thumbnailId || 0) > 1) {
-				await storage.deleteThumbnailFile(project.thumbnailId);
+			if (Number(projectId) > 0) {
+			    await storage.deleteThumbnailFile(projectId);
 			}
 		} catch (_) {
 			return res.status(500).json({ ok: false, error: "Failed to delete project files" });
@@ -802,13 +802,6 @@ app.post(
 		if (!project)
 			return res.status(404).json({ ok: false, error: "Project not found" });
 
-		if (project.thumbnailId > 1) {
-			try {
-				await storage.deleteThumbnailFile(project.thumbnailId);
-			} catch (_) {
-				return res.status(500).json({ ok: false, error: "Failed to delete prev thumbnail" });
-			}
-		}
 
 		const thumbnailId = project.id;
 

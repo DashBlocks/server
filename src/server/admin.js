@@ -201,8 +201,8 @@ app.post("/admin/delete-account", verifyAuth, securityCheck, async (req, res) =>
 	for (const project of userProjects) {
 		try {
 			await storage.deleteProjectFile(project.id);
-			if (project.thumbnailId && project.thumbnailId > 1) {
-				await storage.deleteThumbnailFile(project.thumbnailId);
+			if (Number(project.id) > 0) {
+			    await storage.deleteThumbnailFile(project.id);
 			}
 		} catch (_) {/* ignore */}
 	}

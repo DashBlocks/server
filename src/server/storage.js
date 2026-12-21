@@ -1,3 +1,4 @@
+import { randomUUID as atomicWriteUUID } from "node:crypto";
 import { isCommentMessage } from "./util/comment-target.js";
 import fs from "fs";
 import fsPromises from "fs/promises";
@@ -23,7 +24,9 @@ async function writeIndexAtomically(indexData) {
 
 	try {
 		await fsPromises.writeFile(tempPath, serialized, "utf8");
+		await syncFileToDisk(tempPath);
 		await fsPromises.rename(tempPath, vars.DATA_INDEX_PATH);
+		await syncDirectoryToDisk(path.dirname(vars.DATA_INDEX_PATH));
 	} catch (error) {
 		try {
 			await fsPromises.unlink(tempPath);
@@ -126,10 +129,53 @@ async function deleteUserJson(userId) {
 	}
 }
 
+async function syncFileToDisk(filename) {
+    const handle = await fsPromises.open(filename, "r+");
+    try { await handle.sync(); } finally { await handle.close(); }
+}
+async function syncDirectoryToDisk(directory) {
+    try {
+        const handle = await fsPromises.open(directory, "r");
+        try { await handle.sync(); } finally { await handle.close(); }
+    } catch (error) {
+        console.warn("Directory fsync failed:", error.code || error.message);
+    }
+}
+async function writeFileAtomically(filename, buffer) {
+    const directory = path.dirname(filename);
+    const temp = path.join(directory, ".dash-write-" + atomicWriteUUID() + ".tmp");
+    let handle;
+    let created = false;
+    let mode;
+    try {
+        const previous = await fsPromises.lstat(filename).catch(error => {
+            if (error.code === "ENOENT") return null;
+            throw error;
+        });
+        if (previous && !previous.isFile()) throw new Error("Not a regular file");
+        mode = previous ? previous.mode & 0o777 : 0o666;
+        handle = await fsPromises.open(temp, "wx", mode);
+        created = true;
+        if (previous) await handle.chmod(mode);
+        await handle.writeFile(buffer);
+        await handle.sync();
+        await handle.close();
+        handle = null;
+        await fsPromises.rename(temp, filename);
+        created = false;
+        await syncDirectoryToDisk(directory);
+    } finally {
+        if (handle) await handle.close().catch(() => {});
+        if (created) await fsPromises.unlink(temp).catch(error => {
+            if (error.code !== "ENOENT") console.warn("Temporary file cleanup failed:", error.code);
+        });
+    }
+}
+
 async function saveProjectFile(projectId, buffer) {
 	const projectDir = path.join(vars.DATA_PROJECTS_PATH, String(projectId));
 	await fsPromises.mkdir(projectDir, { recursive: true });
-	return fsPromises.writeFile(path.join(projectDir, `${projectId}.zip`), buffer);
+	return writeFileAtomically(path.join(projectDir, `${projectId}.zip`), buffer);
 }
 
 function streamProjectFile(projectId) {
@@ -165,13 +211,13 @@ async function getProjectStats(projectId) {
 async function saveAvatarFile(avatarId, buffer) {
 	const userDir = path.join(vars.DATA_USERS_PATH, String(avatarId));
 	await fsPromises.mkdir(userDir, { recursive: true });
-	return fsPromises.writeFile(path.join(userDir, `${avatarId}.png`), buffer);
+	return writeFileAtomically(path.join(userDir, `${avatarId}.png`), buffer);
 }
 
 async function saveThumbnailFile(thumbnailId, buffer) {
 	const projectDir = path.join(vars.DATA_PROJECTS_PATH, String(thumbnailId));
 	await fsPromises.mkdir(projectDir, { recursive: true });
-	return fsPromises.writeFile(path.join(projectDir, `${thumbnailId}.png`), buffer);
+	return writeFileAtomically(path.join(projectDir, `${thumbnailId}.png`), buffer);
 }
 
 async function createStudioDirectory(studioId) {
@@ -191,7 +237,7 @@ async function deleteStudioDirectory(studioId) {
 
 async function saveStudioThumbnailFile(studioId, buffer) {
 	const studioDir = await createStudioDirectory(studioId);
-	return fsPromises.writeFile(path.join(studioDir, `${studioId}.png`), buffer);
+	return writeFileAtomically(path.join(studioDir, `${studioId}.png`), buffer);
 }
 
 async function studioThumbnailFileExists(studioId) {
